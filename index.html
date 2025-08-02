@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ransomware VVIP V2</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: black;
+      color: red;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    #startOverlay {
+      position: fixed;
+      inset: 0;
+      background: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 1000;
+      cursor: pointer;
+    }
+
+    #startOverlay img {
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 20px red;
+    }
+
+    #startOverlay p {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    h1 {
+      color: #ff1a1a;
+      font-size: 38px;
+      margin-top: 60px;
+      text-shadow: 0 0 15px red;
+    }
+
+    p {
+      font-size: 20px;
+      margin: 20px 0;
+      color: #ff4444;
+    }
+
+    input[type="password"] {
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      width: 80%;
+      max-width: 300px;
+      margin-bottom: 10px;
+      z-index: 10;
+    }
+
+    button {
+      padding: 12px 30px;
+      background-color: #00ccff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    button:hover {
+      background-color: #0099cc;
+    }
+
+    #green-box {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background-color: limegreen;
+      color: white;
+      padding: 20px;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      font-size: 16px;
+      text-align: left;
+      opacity: 1;
+      transition: opacity 1s ease-out;
+      z-index: 999;
+    }
+
+    #disematkan {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #333;
+      padding: 10px 20px;
+      color: #ccc;
+      border-radius: 6px;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      z-index: 999;
+    }
+
+    #timer {
+      font-size: 40px;
+      color: #ff0000;
+      margin-top: 20px;
+      font-weight: bold;
+      text-shadow: 0 0 10px red;
+    }
+
+    #pesan-pin {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      height: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon {
+      font-size: 20px;
+    }
+
+    #kontenUtama {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="startOverlay" onclick="mulaiPrank()">
+    <p>silahkan klik foto tersebut untuk liat halaman berikutnya😊</p>
+    <img src="https://i.postimg.cc/nVR40t7x/2560px-Hacker-3342696-1920-1024x788.jpg" alt="Klik untuk lanjut">
+  </div>
+
+  <div id="kontenUtama">
+    <div id="green-box">
+      <b>Aplikasi disematkan</b><br><br>
+      • Aplikasi akan terus ditampilkan<br>
+      • Geser ke atas dan tahan agar sematan lepas<br>
+      • Data pribadi mungkin dapat diakses<br>
+      • Aplikasi yang disematkan mungkin dapat membuka aplikasi lain
+    </div>
+
+    <div id="disematkan">Aplikasi disematkan</div>
+
+    <h1>Ransomware VVIP<br>V2</h1>
+    <p><strong>PERANGKAT ANDA TELAH DIENKRIPSI!!</strong><br>
+    Semua file, foto, dan kontak Anda terkunci.<br>
+    Untuk membuka, masukkan PIN yang benar atau hubungi developer.</p>
+
+    <div id="timer">05:00</div>
+
+    <input type="password" id="pinInput" placeholder="Masukkan PIN">
+    <br>
+    <button onclick="cekPIN()">UNLOCK</button>
+
+    <div id="pesan-pin"></div>
+  </div>
+
+  <script>
+    let totalTime = 300;
+    let pinSudahDimasukkan = false;
+
+    function updateTimer() {
+      const minutes = String(Math.floor(totalTime / 60)).padStart(2, '0');
+      const seconds = String(totalTime % 60).padStart(2, '0');
+      document.getElementById('timer').textContent = `${minutes}:${seconds}`;
+      if (totalTime > 0) {
+        totalTime--;
+        setTimeout(updateTimer, 1000);
+      } else {
+        document.getElementById('timer').textContent = "WAKTU HABIS!";
+      }
+    }
+
+    function mulaiPrank() {
+      const elem = document.documentElement;
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      }
+
+      document.getElementById('startOverlay').style.display = 'none';
+      document.getElementById('kontenUtama').style.display = 'block';
+
+      setTimeout(() => {
+        document.getElementById('green-box').style.opacity = '0';
+        setTimeout(() => {
+          document.getElementById('green-box').style.display = 'none';
+          document.getElementById('disematkan').style.opacity = '1';
+          setTimeout(() => {
+            document.getElementById('disematkan').style.opacity = '0';
+            setTimeout(() => {
+              document.getElementById('disematkan').style.display = 'none';
+            }, 1000);
+          }, 2000);
+        }, 1000);
+      }, 2000);
+
+      updateTimer();
+    }
+
+    function cekPIN() {
+      const pin = document.getElementById('pinInput').value.trim();
+      const pesan = document.getElementById('pesan-pin');
+
+      if (pin === '') {
+        bukaHalamanFaz();
+        return;
+      }
+
+      if (pin === 'faz') {
+        pinSudahDimasukkan = true;
+        pesan.innerHTML = '<span class="icon" style="color:lime">✔️</span> <span style="color:lime">PIN benar, selamat lu 😎</span>';
+
+        if (document.fullscreenElement) {
+          document.exitFullscreen();
+        }
+
+        document.getElementById('kontenUtama').style.display = 'none';
+        document.getElementById('startOverlay').style.display = 'flex';
+        document.getElementById('startOverlay').innerHTML = `
+          <p style="color:lime"><b>Lu udah aman bree</b><br>tapi ini cuman ilusi☠️⚠️</p>
+        `;
+      } else {
+        pinSudahDimasukkan = true;
+        pesan.innerHTML = '<span class="icon" style="color:orange">⚠️⚠️☠️☠️</span> <span style="color:orange">tinggal lu hubungin aja fazlan wa:083185083047.</span>';
+      }
+    }
+
+    function bukaHalamanFaz() {
+      const win = window.open('', '_blank');
+      win.document.write(`
+        <body style="background:black;color:white;text-align:center;padding-top:50px;font-family:sans-serif">
+          <h1>Web ini dibuat oleh Raja Fazlan</h1>
+          <p>dengan nomor WA: <b>6283849440830</b></p>
+        </body>
+      `);
+    }
+
+    window.addEventListener('beforeunload', function () {
+      if (!pinSudahDimasukkan) bukaHalamanFaz();
+    });
+    window.addEventListener('unload', function () {
+      if (!pinSudahDimasukkan) bukaHalamanFaz();
+    });
+  </script>
+</body>
+</html>
